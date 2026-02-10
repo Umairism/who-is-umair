@@ -1,4 +1,3 @@
-import React from 'react';
 import Navbar from './layout/Navbar';
 import Footer from './layout/Footer';
 import Hero from './components/Hero';
