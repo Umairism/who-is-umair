@@ -33,7 +33,7 @@ export const useScrollLayering = (sections: LayerConfig[]) => {
         } else {
           // Past this section - fade out and hide below
           const nextScrollProgress = (scrollY - nextSectionScrollPosition) / windowHeight;
-          const opacity = Math.max(0, 1 - Math.min(0.5, nextScrollProgress));
+        //   const opacity = Math.max(0, 1 - Math.min(0.5, nextScrollProgress));
           newLayers[section.sectionId] = { zIndex: section.layer - 100, opacity: -100 * nextScrollProgress };
         }
       });
