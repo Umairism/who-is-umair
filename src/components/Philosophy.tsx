@@ -14,7 +14,8 @@ const Philosophy: React.FC = () => {
       <div className="container max-w-5xl mx-auto px-6 w-full relative z-10">
         <div 
           ref={headerRef}
-          className={`mb-12 ${headerVisible ? 'animate-fadeInUp' : 'opacity-0'}`}
+          className={`mb-12 ${headerVisible ? 'animate-slideInRight' : 'opacity-0'}`}
+          style={{ animationDelay: '0.1s' }}
         >
           <span className="inline-block text-teal-300 font-semibold text-sm uppercase tracking-wide mb-2">Philosophy</span>
           <h2 className="text-4xl font-bold text-white mb-2">Development Mindset</h2>
@@ -25,8 +26,9 @@ const Philosophy: React.FC = () => {
           <div 
             ref={beliefRef}
             className={`p-8 rounded-lg bg-gray-800/50 border border-teal-500/30 max-w-4xl mx-auto hover:shadow-lg hover:shadow-teal-500/10 transition-all duration-300 cursor-default backdrop-blur-sm ${
-              beliefVisible ? 'animate-fadeInUp' : 'opacity-0'
+              beliefVisible ? 'animate-popOut' : 'opacity-0'
             }`}
+            style={{ animationDelay: '0.3s' }}
           >
             <p className="text-lg text-gray-200 leading-relaxed text-center font-semibold text-teal-300">
               {philosophy.belief}
@@ -43,9 +45,9 @@ const Philosophy: React.FC = () => {
                 <div 
                   key={index}
                   className={`p-8 rounded-lg bg-gray-800/50 border border-teal-500/30 hover:border-teal-500/60 hover:shadow-lg hover:shadow-teal-500/10 transition-all duration-300 backdrop-blur-sm group cursor-default ${
-                    mindsetVisible ? 'animate-fadeInUp' : 'opacity-0'
+                    mindsetVisible ? 'animate-popOut' : 'opacity-0'
                   }`}
-                  style={{ animationDelay: `${index * 0.1}s` }}
+                  style={{ animationDelay: `${0.5 + index * 0.2}s` }}
                 >
                   <div className="flex gap-4">
                     <span className="w-2 h-2 bg-gradient-to-b from-teal-400 to-teal-500 rounded-full mt-2 flex-shrink-0 group-hover:scale-125 transition-transform duration-300"></span>

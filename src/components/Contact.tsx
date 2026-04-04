@@ -19,9 +19,9 @@ const ContactCard: React.FC<ContactCardProps> = ({ href, title, value, isEmail, 
       target={href.startsWith('http') && !isEmail && !isPhone ? '_blank' : undefined}
       rel={href.startsWith('http') && !isEmail && !isPhone ? 'noopener noreferrer' : undefined}
       className={`p-8 rounded-lg bg-gray-800/50 border border-teal-500/20 hover:border-teal-500/50 hover:bg-gray-800/70 transition-all duration-300 hover:shadow-lg hover:shadow-teal-500/10 backdrop-blur-sm group cursor-pointer transform hover:scale-105 ${
-        isVisible ? 'animate-fadeInUp' : 'opacity-0'
+        isVisible ? 'animate-popOut' : 'opacity-0'
       }`}
-      style={{ animationDelay: `${index * 0.1}s` }}
+      style={{ animationDelay: `${0.3 + index * 0.15}s` }}
     >
       <h3 className="text-lg font-semibold text-teal-300 mb-4 group-hover:text-teal-200 transition-all duration-300">{title}</h3>
       <p className="text-base text-gray-300 group-hover:text-white transition-colors duration-300 break-all">
@@ -43,7 +43,8 @@ const Contact: React.FC = () => {
       <div className="container max-w-5xl mx-auto px-6 w-full relative z-10">
         <div 
           ref={headerRef}
-          className={`mb-12 ${headerVisible ? 'animate-fadeInUp' : 'opacity-0'}`}
+          className={`mb-12 ${headerVisible ? 'animate-slideInDown' : 'opacity-0'}`}
+          style={{ animationDelay: '0.1s' }}
         >
           <span className="inline-block text-teal-300 font-semibold text-sm uppercase tracking-wide mb-2">Get in touch</span>
           <h2 className="text-4xl font-bold text-white mb-2">Let's Connect</h2>
@@ -90,8 +91,9 @@ const Contact: React.FC = () => {
           <div 
             ref={availabilityRef}
             className={`p-8 rounded-lg bg-gradient-to-br from-teal-600/20 to-teal-500/10 border border-teal-500/30 backdrop-blur-sm hover:border-teal-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-teal-500/20 ${
-              availabilityVisible ? 'animate-fadeInUp' : 'opacity-0'
+              availabilityVisible ? 'animate-popOut' : 'opacity-0'
             }`}
+            style={{ animationDelay: '0.9s' }}
           >
             <h3 className="text-2xl font-semibold text-teal-300 mb-6 flex items-center gap-3">
               <span className="w-3 h-3 bg-teal-400 rounded-full animate-glow"></span>

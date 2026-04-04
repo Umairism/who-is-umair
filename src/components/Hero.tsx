@@ -29,23 +29,23 @@ const Hero: React.FC = () => {
       
       <div className="container max-w-5xl mx-auto px-6 w-full relative z-10">
         <div className="text-center space-y-8 max-w-4xl mx-auto">
-          <div className="inline-block px-4 py-2 bg-teal-500/20 border border-teal-400/30 rounded-full mb-4 animate-fadeInUp">
+          <div className="inline-block px-4 py-2 bg-teal-500/20 border border-teal-400/30 rounded-full mb-4 animate-fadeInUp" style={{ animationDelay: '0.1s' }}>
             <span className="text-teal-300 text-sm font-semibold">Welcome to my digital space</span>
           </div>
           
-          <h1 className="text-5xl md:text-6xl font-bold text-white leading-tight max-w-3xl mx-auto min-h-[1.2em] animate-fadeInUp" style={{ animationDelay: '0.1s' }}>
+          <h1 className="text-5xl md:text-6xl font-bold text-white leading-tight max-w-3xl mx-auto min-h-[1.2em] animate-slideInLeft" style={{ animationDelay: '0.3s' }}>
             {displayedTitle}<span className="animate-pulse">|</span>
           </h1>
           
-          <p className="text-2xl md:text-2xl font-semibold bg-gradient-to-r from-teal-300 to-teal-100 bg-clip-text text-transparent leading-relaxed max-w-3xl mx-auto animate-fadeInUp" style={{ animationDelay: '0.2s' }}>
+          <p className="text-2xl md:text-2xl font-semibold bg-gradient-to-r from-teal-300 to-teal-100 bg-clip-text text-transparent leading-relaxed max-w-3xl mx-auto animate-slideInRight" style={{ animationDelay: '0.5s' }}>
             {personalInfo.title}
           </p>
           
-          <p className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed animate-fadeInUp" style={{ animationDelay: '0.3s' }}>
+          <p className="text-lg text-gray-300 max-w-2xl mx-auto leading-relaxed animate-fadeInUp" style={{ animationDelay: '0.7s' }}>
             {personalInfo.tagline}
           </p>
           
-          <div className="pt-8 max-w-3xl mx-auto flex justify-center gap-4 flex-wrap animate-fadeInUp" style={{ animationDelay: '0.4s' }}>
+          <div className="pt-8 max-w-3xl mx-auto flex justify-center gap-4 flex-wrap animate-fadeInUp" style={{ animationDelay: '0.9s' }}>
             <a 
               href="#contact" 
               className="inline-block bg-teal-600 text-white px-8 py-4 rounded-lg hover:bg-teal-700 hover:shadow-lg hover:shadow-teal-600/50 transition-all duration-300 font-semibold text-lg group overflow-hidden relative"

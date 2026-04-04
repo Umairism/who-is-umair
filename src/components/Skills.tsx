@@ -14,9 +14,9 @@ const SkillCategory: React.FC<SkillCategoryProps> = ({ title, icon, skillList, i
   return (
     <div 
       className={`p-8 rounded-lg bg-gray-800/50 border border-teal-500/20 hover:border-teal-500/50 transition-all duration-300 hover:shadow-lg hover:shadow-teal-500/10 backdrop-blur-sm group cursor-default ${
-        isVisible ? 'animate-fadeInUp' : 'opacity-0'
+        isVisible ? 'animate-popOut' : 'opacity-0'
       }`}
-      style={{ animationDelay: `${index * 0.1}s` }}
+      style={{ animationDelay: `${0.3 + index * 0.2}s` }}
     >
       <div className="w-12 h-12 bg-gradient-to-br from-teal-400 to-teal-600 rounded-lg mb-4 flex items-center justify-center text-xl group-hover:scale-110 transition-transform duration-300">
         {icon}
@@ -45,7 +45,8 @@ const Skills: React.FC = () => {
       <div className="container max-w-5xl mx-auto px-6 w-full relative z-10">
         <div 
           ref={headerRef}
-          className={`mb-12 ${headerVisible ? 'animate-fadeInUp' : 'opacity-0'}`}
+          className={`mb-12 ${headerVisible ? 'animate-slideInLeft' : 'opacity-0'}`}
+          style={{ animationDelay: '0.1s' }}
         >
           <span className="inline-block text-teal-300 font-semibold text-sm uppercase tracking-wide mb-2">Expertise</span>
           <h2 className="text-4xl font-bold text-white mb-2">Technical Skills</h2>

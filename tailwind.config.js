@@ -28,7 +28,7 @@ export default {
         fadeInUp: {
           '0%': {
             opacity: '0',
-            transform: 'translateY(30px)',
+            transform: 'translateY(60px)',
           },
           '100%': {
             opacity: '1',
@@ -38,7 +38,7 @@ export default {
         fadeInDown: {
           '0%': {
             opacity: '0',
-            transform: 'translateY(-30px)',
+            transform: 'translateY(-60px)',
           },
           '100%': {
             opacity: '1',
@@ -56,7 +56,7 @@ export default {
         slideInLeft: {
           '0%': {
             opacity: '0',
-            transform: 'translateX(-50px)',
+            transform: 'translateX(-80px)',
           },
           '100%': {
             opacity: '1',
@@ -66,17 +66,27 @@ export default {
         slideInRight: {
           '0%': {
             opacity: '0',
-            transform: 'translateX(50px)',
+            transform: 'translateX(80px)',
           },
           '100%': {
             opacity: '1',
             transform: 'translateX(0)',
           },
         },
+        popOut: {
+          '0%': {
+            opacity: '0',
+            transform: 'scale(0.8)',
+          },
+          '100%': {
+            opacity: '1',
+            transform: 'scale(1)',
+          },
+        },
         scaleIn: {
           '0%': {
             opacity: '0',
-            transform: 'scale(0.95)',
+            transform: 'scale(0.9)',
           },
           '100%': {
             opacity: '1',
@@ -101,12 +111,13 @@ export default {
         },
       },
       animation: {
-        fadeInUp: 'fadeInUp 0.6s ease-out forwards',
-        fadeInDown: 'fadeInDown 0.6s ease-out forwards',
-        fadeIn: 'fadeIn 0.6s ease-out forwards',
-        slideInLeft: 'slideInLeft 0.6s ease-out forwards',
-        slideInRight: 'slideInRight 0.6s ease-out forwards',
-        scaleIn: 'scaleIn 0.5s ease-out forwards',
+        fadeInUp: 'fadeInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+        fadeInDown: 'fadeInDown 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+        fadeIn: 'fadeIn 0.8s ease-out forwards',
+        slideInLeft: 'slideInLeft 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+        slideInRight: 'slideInRight 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+        popOut: 'popOut 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
+        scaleIn: 'scaleIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
         float: 'float 3s ease-in-out infinite',
         glow: 'glow 2s ease-in-out infinite',
       },

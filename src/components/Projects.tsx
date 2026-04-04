@@ -75,11 +75,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
       ref={ref}
       className={`group relative overflow-hidden rounded-lg border bg-gray-800/50 backdrop-blur-sm transition-all duration-500 hover:border-teal-400 hover:shadow-lg hover:shadow-teal-500/20 ${
         isVisible
-          ? 'animate-fadeInUp opacity-100'
+          ? 'animate-popOut opacity-100'
           : 'opacity-0'
       }`}
       style={{ 
-        animationDelay: `${index * 0.1}s`,
+        animationDelay: `${0.2 + index * 0.15}s`,
         borderColor: 'rgba(13, 148, 136, 0.3)',
       }}
     >
