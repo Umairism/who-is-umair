@@ -3,10 +3,22 @@ import React, { useState } from 'react';
 const Navbar: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
+  // Map section IDs to their position in the scroll layout (Hero=0, About=1, etc)
+  const sectionIndexMap: Record<string, number> = {
+    hero: 0,
+    about: 1,
+    skills: 2,
+    philosophy: 3,
+    projects: 4,
+    contact: 5,
+    footer: 6,
+  };
+
   const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+    const sectionIndex = sectionIndexMap[id];
+    if (sectionIndex !== undefined) {
+      const scrollPosition = sectionIndex * window.innerHeight;
+      window.scrollTo({ top: scrollPosition, behavior: 'smooth' });
     }
     setIsMenuOpen(false);
   };
@@ -24,19 +36,19 @@ const Navbar: React.FC = () => {
         <div className="flex items-center justify-between h-16 mx-auto px-4 md:px-10">
           {/* Logo */}
           <h1 className="text-lg font-bold text-white mx-auto md:mx-0 transition-all duration-300 hover:scale-105">
-            <a 
-              href="#" 
+            <button 
+              onClick={() => scrollToSection('hero')}
               className="relative inline-block text-white group
                after:content-[''] after:absolute after:left-1/2 md:after:left-0 after:bottom-0
                after:h-[2.5px] after:w-0 after:bg-gradient-to-r after:from-teal-400 after:to-teal-600
                after:transition-all after:duration-300
                after:-translate-x-1/2 md:after:translate-x-0
-               hover:after:w-full"
+               hover:after:w-full cursor-pointer bg-none border-none"
             >
               <span className="bg-gradient-to-r from-teal-300 to-teal-100 bg-clip-text text-transparent group-hover:from-teal-200 group-hover:to-teal-50 transition-all duration-300">
                 Umair Hakeem
               </span>
-            </a>
+            </button>
           </h1>
 
           {/* Desktop Menu */}
