@@ -6,45 +6,80 @@ interface LayerConfig {
 }
 
 export const useScrollLayering = (sections: LayerConfig[]) => {
-  const [visibleLayers, setVisibleLayers] = useState<Record<string, { zIndex: number; opacity: number }>>({});
+  const [visibleLayers, setVisibleLayers] = useState<Record<string, { zIndex: number; opacity: number; blur: number; scale: number }>>({});
 
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId: number;
+
+    const calculateLayers = () => {
       const scrollY = window.scrollY;
       const windowHeight = window.innerHeight;
       
-      const newLayers: Record<string, { zIndex: number; opacity: number }> = {};
+      const newLayers: Record<string, { zIndex: number; opacity: number; blur: number; scale: number }> = {};
 
       sections.forEach((section, index) => {
-        const sectionScrollPosition = index * windowHeight;
-        const nextSectionScrollPosition = (index + 1) * windowHeight;
+        const sectionStart = index * windowHeight;
         
-        // Calculate progress: 0 = not yet visible, 1 = fully visible, > 1 = past and hidden
-        const scrollProgress = (scrollY - sectionScrollPosition) / windowHeight;
+        // Pure scroll progress: 0 = start of section, 1 = end of section
+        let scrollProgress = (scrollY - sectionStart) / windowHeight;
         
+        let opacity = 0;
+        let zIndex = section.layer - 100;
+        let blur = 0;
+        let scale = 1;
+        
+        // Smooth easing function for better transitions
+        const easeInOutCubic = (t: number): number => {
+          return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        };
+        
+        // Layering zones without stagger offset
         if (scrollProgress < 0) {
-          // Not yet reached - completely hidden
-          newLayers[section.sectionId] = { zIndex: section.layer - 10, opacity: 0 };
-        } else if (scrollProgress >= 0 && scrollProgress < 1) {
-          // Currently in this section - show with transition
-          const opacity = Math.min(1, Math.max(0, scrollProgress));
-          const zIndex = section.layer + Math.floor(opacity * 100);
-          newLayers[section.sectionId] = { zIndex, opacity };
+          // Layer hasn't started yet - hidden
+          opacity = 0;
+          blur = 20;
+          scale = 0.85;
+          zIndex = section.layer - 100;
+        } else if (scrollProgress >= 0 && scrollProgress <= 1) {
+          // **ACTIVE LAYER ZONE** - 100% OPACITY, ZERO BLUR, FULL SCALE
+          opacity = 1;
+          blur = 0;
+          scale = 1;
+          zIndex = section.layer + 100;
+        } else if (scrollProgress > 1 && scrollProgress <= 1.5) {
+          // Layer is leaving - blur increases, fade out starts
+          const exitProgress = (scrollProgress - 1) / 0.5;
+          const easedExit = easeInOutCubic(exitProgress);
+          opacity = Math.max(0, 1 - easedExit);
+          blur = easedExit * 15;
+          scale = 1 - easedExit * 0.08;
+          zIndex = section.layer + Math.round((1 - easedExit) * 100);
         } else {
-          // Past this section - fade out and hide below
-          const nextScrollProgress = (scrollY - nextSectionScrollPosition) / windowHeight;
-        //   const opacity = Math.max(0, 1 - Math.min(0.5, nextScrollProgress));
-          newLayers[section.sectionId] = { zIndex: section.layer - 100, opacity: -100 * nextScrollProgress };
+          // Layer is completely off - hidden and blurred
+          opacity = 0;
+          blur = 20;
+          scale = 0.92;
+          zIndex = section.layer - 100;
         }
+        
+        newLayers[section.sectionId] = { zIndex, opacity, blur: Math.round(blur * 2) / 2, scale };
       });
 
       setVisibleLayers(newLayers);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Call once on mount
+    const handleScroll = () => {
+      // Use requestAnimationFrame for smooth 60fps scrolling
+      rafId = requestAnimationFrame(calculateLayers);
+    };
 
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    calculateLayers(); // Call once on mount
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      cancelAnimationFrame(rafId);
+    };
   }, [sections]);
 
   return visibleLayers;

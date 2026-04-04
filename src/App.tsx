@@ -22,7 +22,11 @@ function App() {
   const layering = useScrollLayering(sections);
 
   const getLayerStyle = (sectionId: string): React.CSSProperties => {
-    const layer = layering[sectionId] || { zIndex: -1, opacity: 0 };
+    const layer = layering[sectionId] || { zIndex: -1, opacity: 0, blur: 20, scale: 0.85 };
+    
+    // Use blur and scale directly from hook for staggered depth of field effects
+    const shadowOpacity = (1 - layer.opacity) * 0.4;
+    
     return {
       position: 'fixed',
       top: 0,
@@ -31,11 +35,16 @@ function App() {
       height: '100vh',
       zIndex: layer.zIndex,
       opacity: layer.opacity,
-      transition: 'opacity 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), z-index 0.8s ease-out',
+      transform: `scale(${layer.scale}) translateZ(0)`,
+      filter: `blur(${layer.blur}px)`,
+      boxShadow: `inset 0 0 80px rgba(0, 0, 0, ${shadowOpacity})`,
+      transition: 'opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.6s ease-out, box-shadow 0.6s ease-out, z-index 0.3s ease-out',
       pointerEvents: layer.opacity > 0.1 ? 'auto' : 'none',
       overflowY: layer.opacity > 0.1 ? 'auto' : 'hidden',
       overflowX: 'hidden',
-      willChange: 'opacity, z-index',
+      willChange: 'opacity, transform, filter, z-index',
+      backfaceVisibility: 'hidden',
+      transformOrigin: 'center center',
     } as React.CSSProperties;
   };
 
