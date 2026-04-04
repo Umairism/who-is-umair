@@ -13,8 +13,6 @@ interface ContactCardProps {
 }
 
 const ContactCard: React.FC<ContactCardProps> = ({ href, title, value, isEmail, isPhone, index, isVisible }) => {
-  const isLink = isEmail || isPhone || href.startsWith('http');
-
   return (
     <a 
       href={href}

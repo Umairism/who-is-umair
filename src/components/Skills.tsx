@@ -4,7 +4,7 @@ import { useScrollAnimation } from '../hooks/useScrollAnimation';
 
 interface SkillCategoryProps {
   title: string;
-  icon: number;
+  icon: string;
   skillList: string[];
   index: number;
   isVisible: boolean;
