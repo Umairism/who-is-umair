@@ -46,9 +46,9 @@ export const useScrollLayering = (sections: LayerConfig[]) => {
           blur = 0;
           scale = 1;
           zIndex = section.layer + 100;
-        } else if (scrollProgress > 1 && scrollProgress <= 1.5) {
-          // Layer is leaving - blur increases, fade out starts
-          const exitProgress = (scrollProgress - 1) / 0.5;
+        } else if (scrollProgress > 1 && scrollProgress <= 2) {
+          // Layer is leaving - blur increases, fade out starts over full window height
+          const exitProgress = (scrollProgress - 1) / 1.0;
           const easedExit = easeInOutCubic(exitProgress);
           opacity = Math.max(0, 1 - easedExit);
           blur = easedExit * 15;

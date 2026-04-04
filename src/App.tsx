@@ -26,6 +26,8 @@ function App() {
     
     // Use blur and scale directly from hook for staggered depth of field effects
     const shadowOpacity = (1 - layer.opacity) * 0.4;
+    // Only allow scrolling when layer is active (opacity >= 1)
+    const isActive = layer.opacity >= 0.95;
     
     return {
       position: 'fixed',
@@ -40,11 +42,14 @@ function App() {
       boxShadow: `inset 0 0 80px rgba(0, 0, 0, ${shadowOpacity})`,
       transition: 'opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.6s ease-out, box-shadow 0.6s ease-out, z-index 0.3s ease-out',
       pointerEvents: layer.opacity > 0.1 ? 'auto' : 'none',
-      overflowY: layer.opacity > 0.1 ? 'auto' : 'hidden',
+      overflowY: isActive ? 'auto' : 'hidden',
       overflowX: 'hidden',
+      touchAction: isActive ? 'auto' : 'none',
       willChange: 'opacity, transform, filter, z-index',
       backfaceVisibility: 'hidden',
       transformOrigin: 'center center',
+      paddingTop: 'calc(64px)',
+      boxSizing: 'border-box',
     } as React.CSSProperties;
   };
 

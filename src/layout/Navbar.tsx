@@ -31,7 +31,7 @@ const Navbar: React.FC = () => {
   ];
 
   return (
-    <nav className="fixed top-0 left-0 right-0 bg-gradient-to-b from-gray-900/98 to-gray-900/80 border-b border-teal-500/20 z-50 shadow-lg backdrop-blur-md transition-all duration-300">
+    <nav className="fixed top-0 left-0 right-0 bg-gradient-to-b from-gray-900/98 to-gray-900/80 border-b border-teal-500/20 z-[9999] shadow-lg backdrop-blur-md transition-all duration-300">
       <div className="container max-w-6xl w-full">
         <div className="flex items-center justify-between h-16 mx-auto px-4 md:px-10">
           {/* Logo */}
